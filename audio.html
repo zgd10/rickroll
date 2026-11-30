@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>...</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #v { position: fixed; width: 1px; height: 1px; left: -9999px; top: -9999px; }
+</style>
+</head>
+<body>
+  <video id="v" src="bbbbbbbbbbbbbb.mp4" autoplay loop playsinline></video>
+  <script>
+    var v = document.getElementById("v");
+    function go() {
+      try {
+        v.muted = false;
+        v.volume = 1;
+        var p = v.play();
+        if (p && p.catch) { p.catch(function () {}); }
+      } catch (_) {}
+    }
+    document.addEventListener("click", go);
+    document.addEventListener("keydown", function (e) { e.preventDefault(); go(); });
+    window.addEventListener("load", go);
+    go();
+  </script>
+</body>
+</html>
